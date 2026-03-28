@@ -1,0 +1,40 @@
+name: clinical_triage_env
+version: "0.1.0"
+description: >
+  RL environment for clinical triage reasoning. An AI agent interviews 
+  simulated patients, performs examinations, orders tests, and submits 
+  diagnoses. Scored on diagnostic accuracy, escalation correctness, 
+  and step efficiency. Simulates real-world primary care triage with 
+  3 tasks of increasing difficulty (easy/medium/hard).
+  
+author: "YourName"
+license: "MIT"
+
+environment:
+  action_model: "models.TriageAction"
+  observation_model: "models.TriageObservation"
+  server_module: "server.app:app"
+
+tasks:
+  - id: "task_easy"
+    name: "Classic STEMI"
+    difficulty: "easy"
+    description: "Textbook MI presentation in a 45yo male. Confirm and escalate."
+    
+  - id: "task_medium"
+    name: "Atypical MI in Women"
+    difficulty: "medium"
+    description: "38yo female with jaw pain and nausea. Atypical cardiac presentation."
+    
+  - id: "task_hard"
+    name: "SVT Diagnostic Workup"
+    difficulty: "hard"
+    description: "29yo with recurrent palpitations. Systematic arrhythmia differential."
+
+scoring:
+  range: [0.0, 1.0]
+  components:
+    diagnosis_accuracy: 0.40
+    escalation_correctness: 0.30
+    step_efficiency: 0.20
+    key_question_asked: 0.10

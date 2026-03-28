@@ -1,0 +1,15 @@
+[project]
+name = "clinical-triage-env"
+version = "0.1.0"
+description = "RL environment for clinical triage reasoning"
+requires-python = ">=3.10"
+dependencies = [
+    "openenv-core>=0.2.0",
+    "fastapi>=0.100.0",
+    "uvicorn>=0.23.0",
+    "pydantic>=2.0.0",
+    "openai>=1.0.0",
+]
+
+[project.scripts]
+server = "server.app:main"
